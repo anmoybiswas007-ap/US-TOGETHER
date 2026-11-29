@@ -249,3 +249,39 @@ document.getElementById("splash").remove();
 },3000);
 </script>
 </html>
+let let screenStream = null;
+
+async function startScreenShare() {
+  try {
+    screenStream =
+      await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: false
+      });
+
+    document.getElementById("screenPreview").srcObject =
+      screenStream;
+
+    document.getElementById("screenStatus").innerText =
+      "🔴 Live Screen Active";
+
+    screenStream.getVideoTracks()[0].onended = () => {
+      stopScreenShare();
+    };
+
+  } catch (error) {
+    alert("Screen sharing permission required!");
+  }
+}
+
+function stopScreenShare() {
+  if (screenStream) {
+    screenStream.getTracks().forEach(track => track.stop());
+    screenStream = null;
+  }
+
+  document.getElementById("screenPreview").srcObject = null;
+
+  document.getElementById("screenStatus").innerText =
+    "⚫ Not Sharing";
+}
