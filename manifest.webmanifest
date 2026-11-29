@@ -1,0 +1,10 @@
+{
+  "name": "US TOGETHER",
+  "short_name": "US TOGETHER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100e18",
+  "theme_color": "#171322",
+  "description": "A consent-based couple connection app prototype.",
+  "icons": []
+}
