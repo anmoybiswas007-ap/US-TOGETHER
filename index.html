@@ -68,5 +68,34 @@ $("copyCode").addEventListener("click",async()=>{if(!code){$("connectMsg").textC
 $("connectBtn").addEventListener("click",()=>{const v=$("partnerCode").value.trim().toUpperCase();if(!/^US-\d{6}$/.test(v)){ $("connectMsg").textContent="Enter a code in the format US-123456.";return}if(v===code){$("connectMsg").textContent="You cannot connect to your own code.";return}$("connectMsg").textContent="Demo only: no request was sent. Real pairing needs a backend and acceptance on the other device."});
 if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
-</body>
+<div id="splash" style="
+position:fixed;
+inset:0;
+z-index:9999;
+background:#10000a;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+">
+<img src="./icon-512.png" style="
+width:150px;
+height:150px;
+border-radius:30px;
+box-shadow:0 0 45px #ff174d;
+">
+<h1 style="color:#ff426f;letter-spacing:3px;margin-top:25px;">
+US TOGETHER
+</h1>
+<p style="color:#ffffff;letter-spacing:4px;font-size:12px;">
+ALWAYS TOGETHER ❤️
+</p>
+</div>
+
+<script>
+setTimeout(()=>{
+document.getElementById("splash").remove();
+},3000);
+</script>
 </html>
