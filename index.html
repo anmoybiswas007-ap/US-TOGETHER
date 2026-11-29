@@ -1,4 +1,4 @@
-oo<!doctype html>
+<!doctype html>
 // ONLINE / OFFLINE STATUS
 
 const channel = supabase.channel("online-users", {
@@ -290,3 +290,52 @@ function stopScreenShare() {
 </div>
 <body> to run sql query: ERROR:  42601: syntax error at or near "<"
 LINE 1: <div id="pairingBox">
+<script>// CREATE PAIRING CODE
+async function createPair() {
+
+  const { data, error } = await supabase.rpc(
+    "create_pairing_code"
+  );
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("myCode").innerText =
+    "Your Code: " + data;
+
+  document.getElementById("pairStatus").innerText =
+    "Waiting for Partner ❤️";
+}
+
+
+// JOIN PARTNER
+async function joinPair() {
+
+  const code = document
+    .getElementById("partnerCode")
+    .value.trim();
+
+  if (!code) {
+    alert("Enter Partner Code!");
+    return;
+  }
+
+  const { data, error } = await supabase.rpc(
+    "join_pairing_code",
+    {
+      p_code: code
+    }
+  );
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("pairStatus").innerText =
+    "❤️ Successfully Paired!";
+
+  alert("Partner Connected Successfully!");
+}
