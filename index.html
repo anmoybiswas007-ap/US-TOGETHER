@@ -42,6 +42,23 @@ h2{font-size:17px;margin:0 0 14px}.card{background:rgba(27,23,38,.94);border:1px
 <<div id="userStatus">
   <span id="statusDot">⚫</span>
   <span id="statusText">Connecting...</span>
+</div><div id="liveScreen">
+  <h3>Live Screen Sharing</h3>
+
+  <button onclick="startScreenShare()">
+    🔴 Share My Screen
+  </button>
+
+  <button onclick="stopScreenShare()">
+    ⏹ Stop Sharing
+  </button>
+
+  <video id="screenPreview"
+         autoplay
+         playsinline>
+  </video>
+
+  <p id="screenStatus">Not Sharing</p>
 </div>
 
 <button onclick="enableCamera()">
