@@ -13,7 +13,20 @@ main{max-width:520px;margin:auto;padding:24px 17px 40px}.brand{display:flex;alig
 h2{font-size:17px;margin:0 0 14px}.card{background:rgba(27,23,38,.94);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0002}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:13px}.pill{border-radius:99px;padding:6px 10px;background:#20372f;color:#9be8c1;font-size:12px}.offline{background:#342d3e;color:#c8bfd4}.code{font-size:25px;font-weight:750;letter-spacing:2px;margin:10px 0;color:#ffabd0}.btn{border:0;border-radius:13px;padding:13px 16px;background:var(--pink);color:#281222;font-weight:700;font-size:14px;min-height:46px;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.field{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#100d18;color:var(--text);font-size:16px;margin:9px 0 12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .btn{flex:1}.feature{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.feature:first-of-type{border-top:0}.feature strong{display:block;font-size:14px}.feature small{color:var(--muted)}.notice{background:#30263a;border:1px solid #59405a;color:#ead7e8;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}.hidden{display:none!important}.tabbar{display:flex;gap:8px;margin:18px 0}.tab{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:11px}.tab.active{background:#30263a;color:#fff;border-color:#78506b}.foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin-top:24px}
 </style>
 </head> 
-<body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<<div id="userStatus">
+  <span id="statusDot">⚫</span>
+  <span id="statusText">Connecting...</span>
+</div>
+
+<button onclick="enableCamera()">
+  Enable Camera
+</button>
+
+<button onclick="openCamera()">
+  📷 Open Camera
+</button>
+
+<video id="cameraPreview" autoplay playsinline></video>body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <section id="camera-section">
   <h2>US TOGETHER Camera</h2>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
