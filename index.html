@@ -1,370 +1,761 @@
-<!doctype html>
-// ONLINE / OFFLINE STATUS
-
-const channel = supabase.channel("online-users", {
-  config: {
-    presence: {
-      key: "user"
-    }
-  }
-});
-
-channel
-  .on("presence", { event: "sync" }, () => {
-    const users = channel.presenceState();
-    console.log("Online users:", users);
-  })
-  .subscribe(async (status) => {
-    if (status === "SUBSCRIBED") {
-      await channel.track({
-        online_at: new Date().toISOString()
-      });
-    }
-  });
-
-window.addEventListener("beforeunload", () => {
-  channel.untrack();
-});
+<!doctype <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171322">
+<meta name="theme-color" content="#100e18">
 <link rel="manifest" href="manifest.webmanifest">
-<title>US TOGETHER Payel </title>
-<style>
-:root{color-scheme:dark;--bg:#100e18;--panel:#1b1726;--panel2:#242033;--text:#f7f3ff;--muted:#aaa2b8;--pink:#f27eb5;--line:#383146;--green:#65d6a3}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171322,#0d0b13 65%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:520px;margin:auto;padding:24px 17px 40px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 25px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#ff9ac8,#9c77ef);display:grid;place-items:center;font-size:23px;color:#211329}.brand h1{font-size:20px;letter-spacing:1.4px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
-h2{font-size:17px;margin:0 0 14px}.card{background:rgba(27,23,38,.94);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0002}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted);font-size:13px}.pill{border-radius:99px;padding:6px 10px;background:#20372f;color:#9be8c1;font-size:12px}.offline{background:#342d3e;color:#c8bfd4}.code{font-size:25px;font-weight:750;letter-spacing:2px;margin:10px 0;color:#ffabd0}.btn{border:0;border-radius:13px;padding:13px 16px;background:var(--pink);color:#281222;font-weight:700;font-size:14px;min-height:46px;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.field{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#100d18;color:var(--text);font-size:16px;margin:9px 0 12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions .btn{flex:1}.feature{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.feature:first-of-type{border-top:0}.feature strong{display:block;font-size:14px}.feature small{color:var(--muted)}.notice{background:#30263a;border:1px solid #59405a;color:#ead7e8;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-top:12px}.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}.hidden{display:none!important}.tabbar{display:flex;gap:8px;margin:18px 0}.tab{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:11px}.tab.active{background:#30263a;color:#fff;border-color:#78506b}.foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin-top:24px}
-</style>
-</head> 
-<<div id="userStatus">
-  <span id="statusDot">⚫</span>
-  <span id="statusText">Connecting...</span>
-</div><div id="liveScreen">
-  <h3>Live Screen Sharing</h3>
 
-  <button onclick="startScreenShare()">
-    🔴 Share My Screen
-  </button>
-
-  <button onclick="stopScreenShare()">
-    ⏹ Stop Sharing
-  </button>
-
-  <video id="screenPreview"
-         autoplay
-         playsinline>
-  </video>
-
-  <p id="screenStatus">Not Sharing</p>
-</div>
-
-<button onclick="enableCamera()">
-  Enable Camera
-</button>
-
-<button onclick="openCamera()">
-  📷 Open Camera
-</button>
-
-<video id="cameraPreview" autoplay playsinline></video>body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<section id="camera-section">
-  <h2>US TOGETHER Camera</h2>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "তোমার_PROJECT_URL";
-const SUPABASE_KEY = "তোমার_PUBLISHABLE_KEY";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("US TOGETHER Connected!");
-</script>
-  <video id="camera" autoplay playsinline></video>
-
-  <br>
-
-  <button onclick="startCamera('user')">
-    Front Camera
-  </button>
-
-  <button onclick="startCamera('environment')">
-    Back Camera
-  </button>
-
-  <button onclick="stopCamera()">
-    Stop Camera
-  </button>
-
-  <p id="camera-status"></p>
-</section>
+<title>US-TOGETHER ANU+PAYEL</title>
 
 <style>
-#camera-section {
-  text-align: center;
-  padding: 20px;
+:root {
+  --bg:#100e18;
+  --panel:#1b1726;
+  --panel2:#282236;
+  --pink:#f27eb5;
+  --text:#fff;
+  --muted:#aaa2b8;
+  --line:#383146;
+  --green:#65d6a3;
 }
 
-#camera {
-  width: 100%;
-  max-width: 400px;
-  border-radius: 15px;
-  background: black;
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:linear-gradient(160deg,#171322,#0d0b13);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  min-height:100vh;
 }
 
-#camera-section button {
-  padding: 12px;
-  margin: 5px;
-  border: 0;
-  border-radius: 10px;
+main {
+  max-width:520px;
+  margin:auto;
+  padding:20px 16px 40px;
+}
+
+header {
+  text-align:center;
+  padding:20px 0;
+}
+
+header h1 {
+  color:var(--pink);
+  letter-spacing:2px;
+  font-size:24px;
+}
+
+header p,.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:18px;
+  margin:15px 0;
+}
+
+h2 { font-size:18px; }
+
+button {
+  background:var(--pink);
+  color:#281222;
+  border:0;
+  border-radius:12px;
+  padding:13px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px 0;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--line);
+}
+
+.full { width:100%; }
+
+input {
+  width:100%;
+  padding:14px;
+  background:#100d18;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+  margin:8px 0;
+  font-size:16px;
+}
+
+.code {
+  font-size:28px;
+  font-weight:bold;
+  color:var(--pink);
+  letter-spacing:3px;
+  margin:15px 0;
+}
+
+.status { color:var(--green); }
+
+video {
+  width:100%;
+  border-radius:13px;
+  background:#000;
+  margin-top:10px;
+}
+
+#messages {
+  height:230px;
+  overflow-y:auto;
+  background:#100d18;
+  padding:12px;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.message {
+  background:var(--panel2);
+  padding:10px;
+  border-radius:12px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.mine {
+  border-left:3px solid var(--pink);
+}
+
+.tabs {
+  display:flex;
+  gap:8px;
+}
+
+.tabs button { flex:1; }
+
+.hidden { display:none!important; }
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px;
 }
 </style>
+</head>
 
-<script>
-let cameraStream = null;
+<body>
 
-async function startCamera(mode) {
-  stopCamera();
-
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: mode },
-      audio: false
-    });
-
-    document.getElementById("camera").srcObject = cameraStream;
-    document.getElementById("camera-status").textContent =
-      "Camera is ON";
-  } catch (error) {
-    document.getElementById("camera-status").textContent =
-      "Camera permission required!";
-  }
-}
-
-function stopCamera() {
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-    cameraStream = null;
-  }
-}
-</script>
-<script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-
-const supabaseClient = window.supabase.createClient(
-    https://juvboffdrggnchrjbvei.supabase.co/rest/v1/
-    sb_publishable_Y5WEuQK1V8mkQz_VZWUHpg_ebBWByiH
-);
-
-console.log("US TOGETHER Connected to Supabase!");
-</script>
 <main>
-<header class="brand">
-  <img src="./icon-512.png"
-       alt="US TOGETHER Logo"
-       style="width:58px;height:58px;border-radius:16px;object-fit:cover;">
-  <div>
-    <h1>US TOGETHER</h1>
-    <p>Two phones · One connection</p>
-  </div>
+
+<header>
+<h1>❤️ US-TOGETHER</h1>
+<p>ANU + PAYEL</p>
+<div id="loginStatus" class="muted">Connecting...</div>
 </header>
 
 <section class="card">
- <div class="row"><h2>Your connection</h2><span id="connection" class="pill offline">Not connected</span></div>
- <p class="muted">Create a private pairing code and share it with your partner.</p>
- <div class="code" id="myCode">US-••••••</div>
- <div class="actions"><button class="btn" id="makeCode">Generate my code</button><button class="btn secondary" id="copyCode">Copy code</button></div>
- <div class="notice">Demo mode: this code is generated on this device only. Real two-phone pairing needs a secure online backend.</div>
+<h2>💗 Your Connection</h2>
+
+<div id="connection" class="status">
+⚫ Not Connected
+</div>
+
+<p class="muted">Your Pairing Code</p>
+
+<div class="code" id="myCode">US-••••••••</div>
+
+<button class="full" onclick="createPair()">
+Generate Pairing Code
+</button>
+
+<button class="full secondary" onclick="copyCode()">
+Copy Code
+</button>
+
+<p id="pairStatus" class="muted"></p>
 </section>
 
 <section class="card">
- <h2>Connect partner</h2>
- <label class="muted" for="partnerCode">Enter your partner's code</label>
- <input class="field" id="partnerCode" placeholder="US-123456" maxlength="9" autocomplete="off">
- <button class="btn" id="connectBtn" style="width:100%">Send connection request</button>
- <p class="muted" id="connectMsg" aria-live="polite"></p>
+<h2>Connect Partner</h2>
+
+<input id="partnerCode"
+placeholder="Enter 8-digit code"
+maxlength="8">
+
+<button class="full" onclick="joinPair()">
+Connect Partner ❤️
+</button>
 </section>
 
 <section class="card">
- <div class="row"><h2>Couple dashboard</h2><span id="partnerStatus" class="pill offline">Not connected</span></div>
- <div class="feature"><div><strong>Online status</strong><small>Shared presence</small></div><span class="muted">Not available</span></div>
- <div class="feature"><div><strong>Last seen</strong><small>Partner's latest activity</small></div><span class="muted">—</span></div>
- <div class="feature"><div><strong>App usage</strong><small>Only data voluntarily shared</small></div><span class="muted">Not connected</span></div>
- <div class="feature"><div><strong>Usage duration</strong><small>Shared screen-time summary</small></div><span class="muted">—</span></div>
+<h2>🟢 Online Status</h2>
+<div id="onlineStatus" class="status">Checking...</div>
+<div id="lastSeen" class="muted">Last seen: —</div>
 </section>
 
 <section class="card">
- <h2>Camera sharing</h2>
- <p class="muted">Request a live camera session. Your partner must actively approve each session on their phone.</p>
- <div class="actions"><button class="btn secondary" id="frontBtn" disabled>Request front camera</button><button class="btn secondary" id="backBtn" disabled>Request back camera</button></div>
- <p id="cameraMsg" class="muted" aria-live="polite">Connect both accounts to enable requests.</p>
- <div class="notice">Camera access cannot be started remotely just because permission was granted once. The person holding the Vivo phone must approve each live session; Android will show its camera-use indicator.</div>
+<h2>💬 Private Chat</h2>
+
+<div id="chatStatus" class="muted">
+Connect your partner to use chat.
+</div>
+
+<div id="messages"></div>
+
+<input id="chatInput" placeholder="Write a message...">
+
+<button class="full" onclick="sendMessage()">
+Send Message
+</button>
 </section>
 
-<div class="foot">US TOGETHER · Early prototype<br>Pairing, presence, activity sharing and live camera are demo placeholders until a secure backend and platform-specific apps are built.</div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let code="",connected=false;
-function makeCode(){code="US-"+String(Math.floor(100000+Math.random()*900000));$("myCode").textContent=code;$("connectMsg").textContent="Your demo code is ready to share."}
-$("makeCode").addEventListener("click",makeCode);
-$("copyCode").addEventListener("click",async()=>{if(!code){$("connectMsg").textContent="Generate a code first.";return}try{await navigator.clipboard.writeText(code);$("connectMsg").textContent="Code copied."}catch(e){$("connectMsg").textContent="Your code: "+code}});
-$("connectBtn").addEventListener("click",()=>{const v=$("partnerCode").value.trim().toUpperCase();if(!/^US-\d{6}$/.test(v)){ $("connectMsg").textContent="Enter a code in the format US-123456.";return}if(v===code){$("connectMsg").textContent="You cannot connect to your own code.";return}$("connectMsg").textContent="Demo only: no request was sent. Real pairing needs a backend and acceptance on the other device."});
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script>
-<div id="splash" style="
-position:fixed;
-inset:0;
-z-index:9999;
-background:#10000a;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-text-align:center;
-">
-<img src="./icon-512.png" style="
-width:150px;
-height:150px;
-border-radius:30px;
-box-shadow:0 0 45px #ff174d;
-">
-<h1 style="color:#ff426f;letter-spacing:3px;margin-top:25px;">
-US TOGETHER
-</h1>
-<p style="color:#ffffff;letter-spacing:4px;font-size:12px;">
-ALWAYS TOGETHER ❤️
+<section class="card">
+<h2>📷 Camera</h2>
+
+<button class="full" onclick="startCamera('user')">
+Front Camera
+</button>
+
+<button class="full" onclick="startCamera('environment')">
+Back Camera
+</button>
+
+<button class="full secondary" onclick="stopCamera()">
+Stop Camera
+</button>
+
+<video id="cameraPreview" autoplay playsinline muted></video>
+
+<p id="cameraStatus" class="muted">Camera OFF</p>
+</section>
+
+<section class="card">
+<h2>🖥 Screen Sharing</h2>
+
+<button class="full" onclick="startScreenShare()">
+Share My Screen
+</button>
+
+<button class="full secondary" onclick="stopScreenShare()">
+Stop Sharing
+</button>
+
+<video id="screenPreview" autoplay playsinline muted></video>
+
+<p id="screenStatus" class="muted">Not Sharing</p>
+</section>
+
+<section class="card">
+<h2>📱 Install App</h2>
+
+<button class="full" onclick="installApp()">
+Install US-TOGETHER
+</button>
+
+<p class="muted">
+On iPhone, use Safari → Share → Add to Home Screen.
 </p>
-</div>
+</section>
+
+<footer>
+US-TOGETHER ANU+PAYEL ❤️<br>
+Always Together
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-setTimeout(()=>{
-document.getElementById("splash").remove();
-},3000);
-</script>
-</html>
-let let screenStream = null;
 
-async function startScreenShare() {
-  try {
-    screenStream =
-      await navigator.mediaDevices.getDisplayMedia({
-        video: true,
-        audio: false
-      });
+// ==================================
+// SUPABASE CONFIGURATION
+// ==================================
 
-    document.getElementById("screenPreview").srcObject =
-      screenStream;
+const SUPABASE_URL =
+"https://juvboffdrggnchrjbvei.supabase.co";
 
-    document.getElementById("screenStatus").innerText =
-      "🔴 Live Screen Active";
+const SUPABASE_KEY =
+"sb_publishable_Y5WEuQK1V8mkQz_VZWUHpg_ebBWByiH";
 
-    screenStream.getVideoTracks()[0].onended = () => {
-      stopScreenShare();
-    };
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-  } catch (error) {
-    alert("Screen sharing permission required!");
-  }
+let currentUser = null;
+let coupleId = null;
+let partnerId = null;
+let myCode = "";
+let presenceChannel = null;
+let messageChannel = null;
+let cameraStream = null;
+let screenStream = null;
+
+
+// ==================================
+// LOGIN
+// ==================================
+
+async function initializeApp() {
+
+try {
+
+const {data:sessionData,error:sessionError} =
+await db.auth.getSession();
+
+if(sessionError) throw sessionError;
+
+let user = sessionData.session?.user;
+
+if(!user) {
+
+const {data,error} =
+await db.auth.signInAnonymously();
+
+if(error) throw error;
+
+user = data.user;
+
 }
 
-function stopScreenShare() {
-  if (screenStream) {
-    screenStream.getTracks().forEach(track => track.stop());
-    screenStream = null;
-  }
+currentUser = user;
 
-  document.getElementById("screenPreview").srcObject = null;
+document.getElementById("loginStatus").innerText =
+"🟢 Account Connected";
 
-  document.getElementById("screenStatus").innerText =
-    "⚫ Not Sharing";
+await checkPairStatus();
+
+startPresence();
+
+} catch(error) {
+
+document.getElementById("loginStatus").innerText =
+"Login Error: " + error.message;
+
 }
-  <body><div id="onlineStatus">
-  ⚫ Checking status...
-</div>
-<body> to run sql query: ERROR:  42601: syntax error at or near "<"
-LINE 1: <div id="pairingBox">
-<script>// CREATE PAIRING CODE
+
+}
+
+
+// ==================================
+// GENERATE PAIRING CODE
+// ==================================
+
 async function createPair() {
 
-  const { data, error } = await supabase.rpc(
-    "create_pairing_code"
-  );
+if(!currentUser) {
+alert("Account not connected");
+return;
+}
 
-  if (error) {
-    alert(error.message);
-    return;
-  }
+const {data,error} =
+await db.rpc("create_pairing_code");
 
-  document.getElementById("myCode").innerText =
-    "Your Code: " + data;
+if(error) {
+alert(error.message);
+return;
+}
 
-  document.getElementById("pairStatus").innerText =
-    "Waiting for Partner ❤️";
+myCode = data;
+
+document.getElementById("myCode").innerText =
+data;
+
+document.getElementById("pairStatus").innerText =
+"Share this code with your partner ❤️";
+
 }
 
 
-// JOIN PARTNER
+// ==================================
+// COPY CODE
+// ==================================
+
+async function copyCode() {
+
+if(!myCode) {
+alert("Generate code first");
+return;
+}
+
+try {
+
+await navigator.clipboard.writeText(myCode);
+
+alert("Code copied!");
+
+} catch(error) {
+
+alert("Your code: " + myCode);
+
+}
+
+}
+
+
+// ==================================
+// DIRECT PAIRING
+// ==================================
+
 async function joinPair() {
 
-  const code = document
-    .getElementById("partnerCode")
-    .value.trim();
+const code =
+document.getElementById("partnerCode")
+.value.trim().toUpperCase();
 
-  if (!code) {
-    alert("Enter Partner Code!");
-    return;
-  }
-
-  const { data, error } = await supabase.rpc(
-    "join_pairing_code",
-    {
-      p_code: code
-    }
-  );
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  document.getElementById("pairStatus").innerText =
-    "❤️ Successfully Paired!";
-
-  alert("Partner Connected Successfully!");
+if(!code) {
+alert("Enter pairing code");
+return;
 }
-async function joinPair() {
 
-  const code = document
-    .getElementById("partnerCode")
-    .value.trim();
-
-  if (!code) {
-    alert("Enter Partner Code!");
-    return;
-  }
-
-  const { data, error } = await supabase.rpc(
-    "join_pairing_code",
-    { p_code: code }
-  );
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  document.getElementById("pairStatus").innerText =
-    "❤️ Successfully Paired!";
-
-  document.getElementById("connectionStatus").innerText =
-    "🟢 Partner Connected";
-
-  alert("You are now connected!");
+if(!currentUser) {
+alert("Login first");
+return;
 }
+
+document.getElementById("pairStatus").innerText =
+"Connecting...";
+
+const {data,error} =
+await db.rpc("join_pairing_code",{
+p_code:code
+});
+
+if(error) {
+
+document.getElementById("pairStatus").innerText =
+error.message;
+
+return;
+
+}
+
+document.getElementById("pairStatus").innerText =
+"❤️ Connected Successfully";
+
+await checkPairStatus();
+
+}
+
+
+// ==================================
+// CHECK COUPLE STATUS
+// ==================================
+
+async function checkPairStatus() {
+
+const {data,error} =
+await db.rpc("get_my_pairing_status");
+
+if(error) {
+console.log(error.message);
+return;
+}
+
+if(data && data.length) {
+
+coupleId = data[0].couple_id;
+
+const isConnected =
+data.some(row => row.partner_two !== null);
+
+document.getElementById("connection").innerText =
+isConnected ? "🟢 Connected ❤️" : "🟡 Waiting";
+
+if(isConnected) {
+
+document.getElementById("chatStatus").innerText =
+"Connection active";
+
+loadMessages();
+
+}
+
+} else {
+
+coupleId = null;
+
+document.getElementById("connection").innerText =
+"⚫ Not Connected";
+
+}
+
+}
+
+
+// ==================================
+// ONLINE PRESENCE
+// ==================================
+
+function startPresence() {
+
+presenceChannel = db.channel(
+"online-" + currentUser.id,
+{
+config:{
+presence:{
+key:currentUser.id
+}
+}
+}
+);
+
+presenceChannel
+.on("presence",{event:"sync"},()=>{
+
+const state = presenceChannel.presenceState();
+
+document.getElementById("onlineStatus").innerText =
+"🟢 Online users: " +
+Object.keys(state).length;
+
+})
+.subscribe(async status=>{
+
+if(status === "SUBSCRIBED") {
+
+await presenceChannel.track({
+online_at:new Date().toISOString()
+});
+
+}
+
+});
+
+}
+
+
+// ==================================
+// CHAT
+// Requires messages table + secure RLS
+// ==================================
+
+async function loadMessages() {
+
+if(!coupleId) return;
+
+const {data,error} = await db
+.from("messages")
+.select("*")
+.eq("couple_id",coupleId)
+.order("created_at",{ascending:true});
+
+if(error) {
+
+document.getElementById("chatStatus").innerText =
+"Chat setup required: " + error.message;
+
+return;
+
+}
+
+const box = document.getElementById("messages");
+
+box.innerHTML = "";
+
+(data || []).forEach(msg=>{
+
+const div = document.createElement("div");
+
+div.className = "message " +
+(msg.sender_id === currentUser.id ? "mine" : "");
+
+div.textContent = msg.content;
+
+box.appendChild(div);
+
+});
+
+box.scrollTop = box.scrollHeight;
+
+}
+
+
+async function sendMessage() {
+
+if(!coupleId) {
+alert("Connect partner first");
+return;
+}
+
+const input = document.getElementById("chatInput");
+
+const content = input.value.trim();
+
+if(!content) return;
+
+const {error} = await db
+.from("messages")
+.insert({
+couple_id:coupleId,
+sender_id:currentUser.id,
+content:content
+});
+
+if(error) {
+
+alert("Message error: " + error.message);
+
+return;
+
+}
+
+input.value = "";
+
+loadMessages();
+
+}
+
+
+// ==================================
+// CAMERA
+// ==================================
+
+async function startCamera(mode) {
+
+stopCamera();
+
+try {
+
+cameraStream =
+await navigator.mediaDevices.getUserMedia({
+video:{facingMode:mode},
+audio:false
+});
+
+document.getElementById("cameraPreview").srcObject =
+cameraStream;
+
+document.getElementById("cameraStatus").innerText =
+"🟢 Camera ON";
+
+} catch(error) {
+
+document.getElementById("cameraStatus").innerText =
+"Camera Error: " + error.message;
+
+}
+
+}
+
+
+function stopCamera() {
+
+if(cameraStream) {
+
+cameraStream.getTracks().forEach(track=>track.stop());
+
+cameraStream = null;
+
+}
+
+document.getElementById("cameraPreview").srcObject = null;
+
+document.getElementById("cameraStatus").innerText =
+"Camera OFF";
+
+}
+
+
+// ==================================
+// SCREEN SHARE PREVIEW
+// ==================================
+
+async function startScreenShare() {
+
+try {
+
+screenStream =
+await navigator.mediaDevices.getDisplayMedia({
+video:true,
+audio:false
+});
+
+document.getElementById("screenPreview").srcObject =
+screenStream;
+
+document.getElementById("screenStatus").innerText =
+"🟢 Sharing";
+
+screenStream.getVideoTracks()[0].onended =
+stopScreenShare;
+
+} catch(error) {
+
+document.getElementById("screenStatus").innerText =
+"Unavailable: " + error.message;
+
+}
+
+}
+
+
+function stopScreenShare() {
+
+if(screenStream) {
+
+screenStream.getTracks().forEach(track=>track.stop());
+
+screenStream = null;
+
+}
+
+document.getElementById("screenPreview").srcObject = null;
+
+document.getElementById("screenStatus").innerText =
+"Not Sharing";
+
+}
+
+
+// ==================================
+// PWA
+// ==================================
+
+async function installApp() {
+
+alert(
+"iPhone: Open in Safari → Share → Add to Home Screen."
+);
+
+}
+
+
+// ==================================
+// REFRESH
+// ==================================
+
+setInterval(()=>{
+
+if(currentUser) {
+
+checkPairStatus();
+
+}
+
+},5000);
+
+
+// ==================================
+// START APP
+// ==================================
+
+initializeApp();
+
+if("serviceWorker" in navigator) {
+
+navigator.serviceWorker.register("./sw.js")
+.catch(console.log);
+
+}
+
+</script>
+
+</body>
+</html>
