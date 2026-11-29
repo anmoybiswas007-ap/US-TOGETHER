@@ -14,7 +14,77 @@ h2{font-size:17px;margin:0 0 14px}.card{background:rgba(27,23,38,.94);border:1px
 </style>
 </head>
 <body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section id="camera-section">
+  <h2>US TOGETHER Camera</h2>
 
+  <video id="camera" autoplay playsinline></video>
+
+  <br>
+
+  <button onclick="startCamera('user')">
+    Front Camera
+  </button>
+
+  <button onclick="startCamera('environment')">
+    Back Camera
+  </button>
+
+  <button onclick="stopCamera()">
+    Stop Camera
+  </button>
+
+  <p id="camera-status"></p>
+</section>
+
+<style>
+#camera-section {
+  text-align: center;
+  padding: 20px;
+}
+
+#camera {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
+  background: black;
+}
+
+#camera-section button {
+  padding: 12px;
+  margin: 5px;
+  border: 0;
+  border-radius: 10px;
+}
+</style>
+
+<script>
+let cameraStream = null;
+
+async function startCamera(mode) {
+  stopCamera();
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: mode },
+      audio: false
+    });
+
+    document.getElementById("camera").srcObject = cameraStream;
+    document.getElementById("camera-status").textContent =
+      "Camera is ON";
+  } catch (error) {
+    document.getElementById("camera-status").textContent =
+      "Camera permission required!";
+  }
+}
+
+function stopCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+}
+</script>
 <script>
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
