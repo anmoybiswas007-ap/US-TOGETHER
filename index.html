@@ -339,3 +339,32 @@ async function joinPair() {
 
   alert("Partner Connected Successfully!");
 }
+async function joinPair() {
+
+  const code = document
+    .getElementById("partnerCode")
+    .value.trim();
+
+  if (!code) {
+    alert("Enter Partner Code!");
+    return;
+  }
+
+  const { data, error } = await supabase.rpc(
+    "join_pairing_code",
+    { p_code: code }
+  );
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("pairStatus").innerText =
+    "❤️ Successfully Paired!";
+
+  document.getElementById("connectionStatus").innerText =
+    "🟢 Partner Connected";
+
+  alert("You are now connected!");
+}
