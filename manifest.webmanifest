@@ -1,0 +1,8 @@
+{
+  "name": "US-TOGETHER ANU+PAYEL",
+  "short_name": "US-TOGETHER",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100e18",
+  "theme_color": "#171322"
+}
