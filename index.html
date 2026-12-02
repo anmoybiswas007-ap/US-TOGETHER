@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171322">
+<title>US-TOGETHER ANU+PAYEL</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e18;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:22px;
+ background:#211b30;font-size:23px;font-weight:bold
+}
+main{max-width:500px;margin:auto;padding:16px}
+.card{
+ background:#211b30;padding:18px;
+ border-radius:17px;margin-bottom:16px
+}
+h2{text-align:center}
+input,button{
+ width:100%;padding:14px;margin-top:10px;
+ border:0;border-radius:10px;font-size:16px
+}
+input{background:#332b43;color:white}
+button{
+ background:#a855f7;color:white;
+ font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+#code{
+ text-align:center;font-size:36px;
+ color:#d8a5ff;letter-spacing:8px;margin:15px
+}
+#chatbox{
+ height:330px;overflow:auto;background:#171322;
+ padding:10px;border-radius:10px
+}
+.msg{
+ background:#45335e;padding:11px;
+ border-radius:12px;margin:8px 0;
+ max-width:85%;overflow-wrap:anywhere
+}
+.mine{background:#8743c7;margin-left:auto}
+video{
+ width:100%;background:black;
+ border-radius:12px;margin-top:10px
+}
+.hidden{display:none}
+#status{text-align:center;color:#c4a4e8}
+.small{text-align:center;color:#b7a8c9;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>❤️ US-TOGETHER<br>ANU + PAYEL</header>
+
+<main>
+
+<section class="card" id="pairSection">
+<h2>💕 Couple Pairing</h2>
+
+<button id="createBtn" onclick="createPair()">
+CREATE PAIRING CODE
+</button>
+
+<div id="code"></div>
+
+<button id="copyBtn" class="hidden" onclick="copyCode()">
+COPY CODE
+</button>
+
+<input
+ id="joinCode"
+ placeholder="Enter 6 digit code"
+ maxlength="6"
+ inputmode="numeric"
+ autocomplete="off"
+>
+
+<button id="joinBtn" onclick="joinPair()">
+CONNECT PARTNER ❤️
+</button>
+
+<p id="pairStatus"></p>
+</section>
+
+<section class="card hidden" id="chatSection">
+<h2>💬 Private Chat</h2>
+
+<p id="status">Connecting...</p>
+
+<div id="chatbox"></div>
+
+<input
+ id="message"
+ placeholder="Write message..."
+ maxlength="4000"
+>
+
+<button id="sendBtn" onclick="sendMessage()">
+SEND ❤️
+</button>
+</section>
+
+<section class="card">
+<h2>📷 CAMERA</h2>
+
+<video id="camera" autoplay playsinline muted></video>
+
+<button onclick="startCamera('user')">FRONT CAMERA</button>
+<button onclick="startCamera('environment')">BACK CAMERA</button>
+<button onclick="stopCamera()">STOP CAMERA</button>
+
+<p class="small">
+Camera preview only. Camera access requires HTTPS and permission.
+</p>
+</section>
+
+</main>
+
+<script>
+const SUPABASE_URL =
+"https://juvboffdrggnchrjbvei.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_Y5WEuQK1V8mkQz_VZWUHpg_ebBWByi";
+
+const db = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let device = localStorage.getItem("us_device");
+
+if(!device){
+ device = crypto.randomUUID();
+ localStorage.setItem("us_device",device);
+}
+
+let pairID = localStorage.getItem("us_pair");
+let cameraStream = null;
+let timer = null;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+
+async function rpc(name,args){
+ const {data,error} = await db.rpc(name,args);
+ if(error) throw error;
+ return data;
+}
+
+function showPair(){
+ $("pairSection").classList.remove("hidden");
+ $("chatSection").classList.add("hidden");
+}
+
+function showChat(){
+ $("pairSection").classList.add("hidden");
+ $("chatSection").classList.remove("hidden");
+}
+
+async function createPair(){
+ if(busy)return;
+ busy=true;
+ $("createBtn").disabled=true;
+
+ try{
+  const r = await rpc("us_create_pair",{
+   p_device:device
+  });
+
+  if(!r.success)throw new Error(r.error || "Pair creation failed");
+
+  pairID=r.pair_id;
+  localStorage.setItem("us_pair",pairID);
+
+  $("code").textContent=r.code;
+  $("copyBtn").classList.remove("hidden");
+  $("pairStatus").textContent=
+   "Share this code with your partner ❤️";
+
+ }catch(e){
+  alert("Pairing error: "+e.message);
+ }finally{
+  busy=false;
+  $("createBtn").disabled=false;
+ }
+}
+
+async function copyCode(){
+ const code=$("code").textContent;
+ if(!code)return;
+
+ try{
+  await navigator.clipboard.writeText(code);
+  $("pairStatus").textContent="Code copied ❤️";
+ }catch(e){
+  alert("Your pairing code: "+code);
+ }
+}
+
+async function joinPair(){
+ if(busy)return;
+
+ const code=$("joinCode").value.trim();
+
+ if(!/^\d{6}$/.test(code)){
+  alert("Enter a valid 6 digit code");
+  return;
+ }
+
+ busy=true;
+ $("joinBtn").disabled=true;
+
+ try{
+  const r=await rpc("us_join_pair",{
+   p_code:code,
+   p_device:device
+  });
+
+  if(!r.success){
+   alert(r.error || "Connection failed");
+   return;
+  }
+
+  pairID=r.pair_id;
+  localStorage.setItem("us_pair",pairID);
+
+  await checkPair();
+
+ }catch(e){
+  alert("Connection error: "+e.message);
+ }finally{
+  busy=false;
+  $("joinBtn").disabled=false;
+ }
+}
+
+async function checkPair(){
+ try{
+  const r=await rpc("us_check_pair",{
+   p_device:device
+  });
+
+  if(r.connected){
+   pairID=r.pair_id;
+   localStorage.setItem("us_pair",pairID);
+   showChat();
+   startChat();
+  }
+ }catch(e){
+  console.error("Pair check:",e);
+ }
+}
+
+async function sendMessage(){
+ const input=$("message");
+ const message=input.value.trim();
+
+ if(!message || !pairID)return;
+
+ $("sendBtn").disabled=true;
+
+ try{
+  const r=await rpc("us_send_message",{
+   p_pair_id:pairID,
+   p_text:message,
+   p_device:device
+  });
+
+  if(!r.success)throw new Error(r.error || "Message failed");
+
+  input.value="";
+  await loadMessages();
+
+ }catch(e){
+  alert("Message error: "+e.message);
+ }finally{
+  $("sendBtn").disabled=false;
+ }
+}
+
+$("message").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  e.preventDefault();
+  sendMessage();
+ }
+});
+
+async function loadMessages(){
+ if(!pairID)return;
+
+ try{
+  const messages=await rpc("us_get_messages",{
+   p_pair_id:pairID,
+   p_device:device
+  });
+
+  const box=$("chatbox");
+  const wasAtBottom =
+   box.scrollHeight-box.scrollTop-box.clientHeight < 60;
+
+  box.replaceChildren();
+
+  messages.forEach(m=>{
+   const div=document.createElement("div");
+   div.className="msg "+
+    (m.sender_id===device?"mine":"");
+
+   div.textContent=m.message;
+   box.appendChild(div);
+  });
+
+  if(wasAtBottom)box.scrollTop=box.scrollHeight;
+
+ }catch(e){
+  console.error("Messages:",e);
+ }
+}
+
+async function updatePresence(){
+ if(!pairID)return;
+
+ try{
+  await rpc("us_update_presence",{
+   p_device:device,
+   p_pair:pairID
+  });
+
+  const r=await rpc("us_get_presence",{
+   p_pair:pairID,
+   p_device:device
+  });
+
+  $("status").textContent =
+   r.online ? "🟢 Partner Online" : "⚫ Partner Offline";
+
+ }catch(e){
+  console.error("Presence:",e);
+  $("status").textContent="Connection unavailable";
+ }
+}
+
+function startChat(){
+ if(timer)clearInterval(timer);
+
+ loadMessages();
+ updatePresence();
+
+ timer=setInterval(()=>{
+  if(document.visibilityState==="visible"){
+   loadMessages();
+   updatePresence();
+  }
+ },5000);
+}
+
+async function startCamera(mode){
+ try{
+  stopCamera();
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+   throw new Error("Camera requires HTTPS and browser permission");
+  }
+
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:mode}},
+   audio:false
+  });
+
+  $("camera").srcObject=cameraStream;
+
+ }catch(e){
+  alert("Camera error: "+e.message);
+ }
+}
+
+function stopCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(t=>t.stop());
+ }
+ cameraStream=null;
+ $("camera").srcObject=null;
+}
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible" && pairID){
+  updatePresence();
+  loadMessages();
+ }
+});
+
+window.addEventListener("pagehide",()=>{
+ stopCamera();
+});
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .catch(e=>console.error("Service Worker:",e));
+ });
+}
+
+checkPair();
+</script>
+
+</body>
+</html>
